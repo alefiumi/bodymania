@@ -191,6 +191,8 @@ nav button.dot:after{content:"";position:absolute;top:5px;left:calc(50% + 8px);w
 #ibar{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--acc);color:#fff}
 #ibar button{background:none;border:0;color:#fff;font-weight:700;font-size:14px;padding:6px 4px}
 #ibar .ib-go{flex:1;text-align:left}
+#ibar a.ib-go{color:#fff;font-weight:700;font-size:14px;text-decoration:none;padding:6px 4px;min-height:32px;display:flex;align-items:center}
+#ibar a.ib-go:focus-visible,#ibar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* computer e tablet in orizzontale: figura a sinistra e scheda a destra (in colonna la figura restava schiacciata) */
 @media (min-width:900px) and (min-aspect-ratio:5/4){
 body{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,32vw,460px);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"h h" "f p" "i i" "n n"}

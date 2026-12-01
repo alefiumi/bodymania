@@ -93,6 +93,18 @@ export function installHint(){
  document.body.insertBefore(b,document.querySelector('nav')); // sopra la barra in basso, senza coprire niente
 }
 
+// striscia "Prova Dextera" (app 64, chiesta dall'autore il 01/12/2026): stesso indirizzo, stesso account. Compare solo se non c'è già la
+// striscia di installazione (una sola alla volta, stesso posto) e non torna dopo ✕ (bodymania-dexterahint).
+const DX='bodymania-dexterahint';
+export function dexteraHint(){
+ let off=false;try{off=!!localStorage.getItem(DX);}catch(e){}
+ if(off||document.getElementById('ibar'))return;
+ const b=document.createElement('div');b.id='ibar';b.className='dx';
+ b.innerHTML='<a class="ib-go" href="../dextera/" target="_blank" rel="noopener">🪐 Prova Dextera: percorso guidato, stesso account</a><button class="ib-x" aria-label="Chiudi l\'invito a Dextera">✕</button>';
+ b.querySelector('.ib-x').onclick=()=>{try{localStorage.setItem(DX,'1');}catch(e){}hideBar();};
+ document.body.insertBefore(b,document.querySelector('nav'));
+}
+
 export async function promptInstall(){
  if(!deferred)return;
  try{deferred.prompt();await deferred.userChoice;}catch(e){}

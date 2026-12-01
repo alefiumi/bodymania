@@ -16,7 +16,7 @@ App web gamificata per studiare anatomia muscolo-scheletrica e neurologia di bas
   o documentazione senza motivo.
 
 ## Situazione al 20/11/2026
-- **Online** su `alefiumi.github.io/bodymania`: GitHub Pages pubblica dal branch `pwa`. App `APP_VERSION` 63, contenuti
+- **Online** su `alefiumi.github.io/bodymania`: GitHub Pages pubblica dal branch `pwa`. App `APP_VERSION` 64, contenuti
   `version` 10 (`corpo` 11, `cervello` 2, `cuore` 1, `polmoni` 1). Usata dall'autore e da circa 40 amici.
 - **Come si lavora**: le modifiche si fanno e si salvano sul branch di sviluppo della sessione (ultimo: `pwa-259gcu`); si
   pubblica solo quando l'autore dice "pubblica", portando `pwa` avanti allo stesso commit (solo avanzamento, mai riscrivere).
@@ -86,6 +86,9 @@ Prototipo diviso in:
   con i tre passi, le icone di Condividi e "Aggiungi alla schermata Home" e una freccia verso Condividi; nei browser dentro
   altre app (Instagram, Facebook, Gmail…) dice di aprire in Safari o Chrome. Nel browser, dopo l'avvio, una striscia
   "📲 Installa l'app sul telefono" sopra la barra in basso (`#ibar`, chiusa con ✕ non torna: `bodymania-installhint`).
+  Invito a Dextera (app 64, 01/12/2026, `dexteraHint()` in `install.js`): nello stesso posto, solo se non c'è la striscia di installazione,
+  «🪐 Prova Dextera: percorso guidato, stesso account» con il link a `../dextera/` (nuova scheda); chiuso con ✕ non torna (`bodymania-dexterahint`).
+  Dextera usa gli stessi account: XP, serie, badge e maestria sul server passano da soli (le chiavi dei giochi liberi diventano «viste» nel suo Percorso).
 - `content/`: `index.json` (versione globale, ordine dei moduli), `corpo.json`, `cervello.json`,
   `neuro-strutture.json` (testi dei gruppi del cervello), `nervi-cranici.json`. Ogni file ha `version`.
   Le forme sono descrizioni come `{"poly":"M…"}`, `{"ln":[x1,y1,x2,y2,spessore]}`, `{"stack":[x,y,w,h,n]}`
