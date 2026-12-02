@@ -16,9 +16,9 @@ App web gamificata per studiare anatomia muscolo-scheletrica e neurologia di bas
   o documentazione senza motivo.
 
 ## Situazione al 20/11/2026
-- **Online** su `alefiumi.github.io/bodymania`: GitHub Pages pubblica dal branch `pwa`. App `APP_VERSION` 64, contenuti
+- **Online** su `alefiumi.github.io/bodymania`: GitHub Pages pubblica dal branch `pwa`. App `APP_VERSION` 65, contenuti
   `version` 10 (`corpo` 11, `cervello` 2, `cuore` 1, `polmoni` 1). Usata dall'autore e da circa 40 amici.
-- **Come si lavora**: le modifiche si fanno e si salvano sul branch di sviluppo della sessione (ultimo: `pwa-259gcu`); si
+- **Come si lavora**: le modifiche si fanno e si salvano sul branch di sviluppo della sessione (ultimo: `pwa-captcha`); si
   pubblica solo quando l'autore dice "pubblica", portando `pwa` avanti allo stesso commit (solo avanzamento, mai riscrivere).
   Chiedere sempre prima di commit e push. A ogni file dell'app cambiato aumenta `APP_VERSION`; a ogni contenuto cambiato le `version`.
 - **Supabase** (progetto `zxtamxgmvtgvpgngecyz`, piano gratuito, regione UE Parigi): applicati dall'autore tutti i file di
@@ -176,6 +176,7 @@ Contenuto del gioco:
   gettone `captchaToken` su accesso, registrazione, password dimenticata e verifiche della password con client a parte; chiave del sito
   `TURNSTILE_KEY` in `config.js`, segreta solo su Supabase (Attack Protection); CSP con `https://challenges.cloudflare.com`; Cloudflare in
   `privacy.html`. Il CAPTCHA su Supabase vale per tutte e due le app: si accende solo quando entrambe sono online con il widget.
+  Online e acceso dal 02/12/2026, accesso con email e password provato dall'autore.
   Rete: `online()` in `account.js` (usato da account, avvio, profilo e amici) non si fida di `navigator.onLine` falso (su Mac con
   VPN o schede di rete virtuali Chrome dice "senza rete" anche quando c'è e l'app non sincronizzava più): `checkNet()` prova a
   raggiungere Supabase (`/auth/v1/health`, `no-cors`) e se risponde la rete c'è.
