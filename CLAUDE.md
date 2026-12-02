@@ -24,8 +24,8 @@ App web gamificata per studiare anatomia muscolo-scheletrica e neurologia di bas
 - **Supabase** (progetto `zxtamxgmvtgvpgngecyz`, piano gratuito, regione UE Parigi): applicati dall'autore tutti i file di
   `supabase/migrations/` fino a `20261120110000_trigger_privato.sql` (i due sui testi dei badge sono facoltativi: non verificato
   se applicati). Quando un file cambia regole lette dall'app, si pubblica prima l'app (compatibile con prima e dopo) e poi si
-  applica il file. Security Advisor: restano solo gli avvisi voluti su `delete_my_account()` e `my_profile()` e la protezione
-  dalle password trapelate (solo piani a pagamento). Query Performance azzerato il 20/11: le query dell'app stavano a 2–4 ms.
+  applica il file. Security Advisor: dal 02/12/2026 (blindatura di Dextera, `interno` per le funzioni security definer) resta solo la
+  protezione dalle password trapelate (solo piani a pagamento). Query Performance azzerato il 20/11: le query dell'app stavano a 2–4 ms.
 - **Accesso**: email e password (conferma dell'email attiva, minimo 8 caratteri anche sul server) e Google (client OAuth su
   Google Cloud, progetto "BodyMania", app pubblicata; Site URL e redirect `https://alefiumi.github.io/bodymania/`).
   L'account dell'autore è `alessandro.fiumicelli@gmail.com` (Google più password); il vecchio `alefiumi42` è stato cancellato.
@@ -172,6 +172,10 @@ Contenuto del gioco:
   password" (`showRecovery()` in `gate.js`, due campi; si esce solo salvando o con "Annulla ed esci"); "Cambia password" nel
   profilo chiede quella attuale (verificata con un client a parte, `setNewPassword()`); dopo ogni cambio si chiudono le sessioni
   sugli altri dispositivi (`signOut({scope:'others'})`).
+  Controllo anti-robot (app 65, 02/12/2026, come Dextera v0.120.0): Cloudflare Turnstile, `js/captcha.js` (copia di quello di Dextera),
+  gettone `captchaToken` su accesso, registrazione, password dimenticata e verifiche della password con client a parte; chiave del sito
+  `TURNSTILE_KEY` in `config.js`, segreta solo su Supabase (Attack Protection); CSP con `https://challenges.cloudflare.com`; Cloudflare in
+  `privacy.html`. Il CAPTCHA su Supabase vale per tutte e due le app: si accende solo quando entrambe sono online con il widget.
   Rete: `online()` in `account.js` (usato da account, avvio, profilo e amici) non si fida di `navigator.onLine` falso (su Mac con
   VPN o schede di rete virtuali Chrome dice "senza rete" anche quando c'è e l'app non sincronizzava più): `checkNet()` prova a
   raggiungere Supabase (`/auth/v1/health`, `no-cors`) e se risponde la rete c'è.
